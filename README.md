@@ -2,11 +2,11 @@
 
 # VERIDYRA | Governed Operational Intelligence
 
-**A count goes from 8 to 25 to 12 units. Should the team reopen the stock investigation?**
+**VERIDYRA is a multi-tenant operational intelligence platform spanning industries and operational disciplines.** A farm and a power plant can share definitions for equipment and supplies. Each Enterprise selects its own Industry Packs, sources and rules.
 
-Yes, for this item. The last count meets the low-stock rule again. VERIDYRA shows the observation that changed the decision, the policy in force and the authority required for the next step.
+**Which evidence can Maintenance, Quality and Procurement use, and who can act?** The server checks each person’s access within the selected tenant and Enterprise.
 
-[Governance](#who-can-decide-approve-and-act) · [Stock cycle](#one-finding-three-counts) · [Industries](#across-industries) · [Studio](docs/studio.md) · [Demo](#bring-your-own-rule)
+[Industries](#industries--disciplines) · [Stock cycle](#one-finding-three-counts) · [Governance](#who-can-decide-approve-and-act) · [Agentic AI](#governed-agentic-intelligence) · [Studio](docs/studio.md) · [Demo](#bring-your-own-rule)
 
 [![Scope checked per Enterprise](https://img.shields.io/badge/Scope-Enterprise-d1f781?labelColor=19352b)](docs/governance.md)
 [![AI advice with citations](https://img.shields.io/badge/AI-Cited_advice-d1f781?labelColor=19352b&logo=ollama&logoColor=white)](docs/reasoning.md)
@@ -20,7 +20,34 @@ Yes, for this item. The last count meets the low-stock rule again. VERIDYRA show
 
 *Command Center. Confirm the Enterprise and profile before opening a workspace. [Tour all nine screens](docs/studio.md).*
 
+## Industries × Disciplines
+
+**Demonstrated in controlled studies.** Read across each row to see how two Enterprises use the same discipline with their own data and profiles.
+
+| Discipline | Agriculture | Energy |
+|---|---|---|
+| Inventory | 120 units | 37 units |
+| Procurement | Supplier link verified | Supplier link verified |
+| Assets | Pump identity prepared | Inverter identity prepared |
+
+The [quantities and supplier links](docs/results.md#inventory-and-supply) belong to separate Enterprises. The [Assets study](docs/results.md#asset-preparation) ends at identity preparation. [Compare the two machines](#across-industries).
+
+**Illustrative applications.** The same inspection question takes different forms across industries. These examples show how Maintenance and Quality could cooperate.
+
+| Industry | Maintenance | Quality |
+|---|---|---|
+| Agriculture | Inspect a pump | Check vibration limits |
+| Energy | Inspect an inverter | Check output tolerance |
+| Logistics | Inspect a truck | Check tyre wear |
+| Manufacturing | Inspect a press | Check part dimensions |
+
+[Follow a pump inspection across Maintenance, Quality and Inventory](docs/industries.md#maintenance-and-quality).
+
 ## One finding, three counts
+
+**A count goes from 8 to 25 to 12 units. Should the team reopen the stock investigation?**
+
+Yes, for this item. The last count meets the low-stock rule again. VERIDYRA shows the observation that changed the decision, the policy in force and the authority required for the next step.
 
 [![At 8 units UPDATE keeps an existing finding open. At 25 RESOLVE closes it. At 12 REOPEN brings it back for review.](assets/figures/11.png)](assets/figures/11.png)
 
@@ -53,6 +80,32 @@ In controlled Inventory studies, an agricultural Enterprise resolves **120 units
 **An illustrative handoff.** A pump starts vibrating. Maintenance records the inspection, Quality checks the acceptance criteria and Inventory checks the supplier and spare seals before anyone requests a replacement.
 
 [Explore the four field stories](docs/industries.md) · [Inspect the measurements](docs/results.md#inventory-and-supply)
+
+## Governed Agentic Intelligence
+
+**The rule explains why the finding reopened. What should the team do next?** A model can recommend a review. A Practitioner can check that advice against the same evidence the model received.
+
+[![A canonical fact, rule decision and finding join verified graph context in a frozen frame. The system checks the model’s citations before human review. Authority to act is separate.](assets/figures/17.png)](assets/figures/17.png)
+
+*Figure 17 · How evidence becomes advice. The arrows follow the evidence through a review. The stock example ends at a recommendation for manual review.*
+
+### Establish the facts
+
+- **Semantic canonicalization** maps each provider’s fields to a shared identity, type and unit. [Source authority](docs/truth.md#competing-observations) determines which observations support the value.
+- **Deterministic operational intelligence** applies the published rule to the resolved quantity and checks the prior finding state. At 12 units, the previous resolution explains why the decision is REOPEN.
+- **Knowledge Graph** connects items to suppliers through [traceable assertions](docs/truth.md#supplier-lineage). The supplier link belongs to the Inventory and Procurement study. The stock advisory uses no graph relationships.
+- **Event-driven architecture** lets [separate workers](docs/events.md) process durable publications and graph events. Each path has its own version and recovery checks.
+
+### Choose and check the reasoning
+
+- **Specialized agents** have defined tasks. In a readiness preview, a deterministic agent checks graph evidence and reports gaps without calling a model. For a separate advisory request, the server uses the Enterprise profile and the reason for the request to select a task from a versioned catalogue.
+- **Hybrid AI inference** pairs deterministic checks with bounded model use. The [recorded stock review](docs/results.md#one-advisory-on-the-reopened-finding) uses Qwen 2.5 7B locally through Ollama. OpenAI-compatible services are separate configuration options.
+- **Evidence-grounded reasoning** binds each request to a [frozen frame](docs/reasoning.md#freeze-the-question). A supported finding review must connect the cited fact, triggered rule and open finding. A citation alone cannot establish why a supplier was late.
+
+### Keep decisions accountable
+
+- **Human oversight** lets a Practitioner inspect the supporting records. In the [proposal review path](docs/reasoning.md#from-advice-to-a-human-choice), the reviewer can choose an option, defer or decline.
+- **Governed operational decisions** require [authority for the specific change](docs/audit.md#command-review). The server rechecks the reviewed revision and effect before recording a command decision. To establish that the target changed, inspect the resulting record.
 
 ## From a count to a decision
 

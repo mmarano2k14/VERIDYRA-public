@@ -22,6 +22,7 @@ Figures open at full resolution in the linked guides.
 - **08–11 · Truth** — [Intake, competing sources and the graph](truth.md), [the stock cycle](../README.md#one-finding-three-counts)
 - **12–13 · Intelligence** — [Frozen context and human review](reasoning.md)
 - **14–16 · Delivery** — [Workers and GEI](events.md), [recovery and audit](audit.md#lost-acknowledgement)
+- **17 · Governed Agentic Intelligence** — [From a canonical fact to a recommendation and human review](../README.md#governed-agentic-intelligence)
 
 ## How to read the evidence
 

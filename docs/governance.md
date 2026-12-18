@@ -17,24 +17,24 @@ At 12 units, the rule reopens the finding. A Practitioner can agree with the adv
 
 ## Who can do what?
 
-These are responsibilities. One person may hold several grants. Code-formatted names are permission coordinates checked for the indicated path. A role name alone does not establish the decision.
+One person may hold several permissions. The server checks each operation against the selected resource. Where a technical permission appears in code formatting, it identifies an additional check or the specific operation being described.
 
 ### Access and shared definitions
 
 | Responsibility | Server check and permitted result |
 |---|---|
-| Consult data | `business-admin/business/read` and `data/record/read` on the scoped governed data path. Read the selected records. |
-| Configure access | `business-admin/business/update` and `identity-access/group-membership/write` for scoped assignment. Recheck group, member and scope before changing access. |
-| Configure an Operational Rule | `business-admin/policy/manage` prepares a revision. `business-admin/policy/publish` controls publication. Inspect the active policy separately. |
+| Consult data | The reader needs permission to view the selected Enterprise and to read its governed records (`data/record/read`). Both checks apply to the same resource scope. |
+| Configure access | Assigning or removing a scoped group membership requires permission to update the selected Enterprise and to change group membership (`identity-access/group-membership/write`). The server rechecks the group, member and scope. |
+| Configure an Operational Rule | Permission to manage Enterprise policies allows a Practitioner to prepare a revision. Publishing it requires separate permission to publish policies for that Enterprise. Check the active revision after publication. |
 | Publish a shared discipline | `domain-registry/domain/publish` controls registry publication. An Enterprise chooses the release in its own profile. |
 
 ### Enterprise profile
 
 | Responsibility | Server check and permitted result |
 |---|---|
-| Propose a profile | `business-admin/profile/manage` prepares a candidate against the active revision. |
-| Review a profile | `business-admin/profile/read` covers the profile view. The publisher reviews exact versions and confirms the candidate digest. |
-| Approve and activate | `business-admin/profile/publish` gates the reviewed profile decision. Successful approval advances the active revision in the same transaction. |
+| Propose a profile | Permission to manage the Enterprise profile allows a manager to submit a candidate against the active revision. The current profile stays in force. |
+| Review a profile | Permission to read the Enterprise profile allows inspection of its contents. The publisher checks the exact release versions and confirms the digest of the candidate under review. |
+| Approve and activate | Permission to publish the Enterprise profile allows the holder to approve the reviewed candidate. The server rechecks the baseline and digest, then records approval and activates the revision in one transaction. |
 
 ### Review, execution and audit
 
